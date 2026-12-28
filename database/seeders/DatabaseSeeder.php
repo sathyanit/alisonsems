@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
     {
         $adminEmail = env('ADMIN_EMAIL', 'admin@example.com');
         $adminPassword = env('ADMIN_PASSWORD');
+        $testPassword = env('TEST_ADMIN_PASSWORD');
+        $seedTestAdmin = app()->environment('local') && is_string($testPassword) && $testPassword !== '';
 
         if (is_string($adminPassword) && $adminPassword !== '') {
             User::updateOrCreate(
@@ -24,8 +26,15 @@ class DatabaseSeeder extends Seeder
                     'is_admin' => true,
                 ],
             );
-        } elseif (! User::where('email', $adminEmail)->where('is_admin', true)->exists()) {
+        } elseif (! $seedTestAdmin && ! User::where('email', $adminEmail)->where('is_admin', true)->exists()) {
             throw new RuntimeException('Set ADMIN_PASSWORD in your .env file to create the administrator.');
+        }
+
+        if ($seedTestAdmin) {
+            User::firstOrCreate(
+                ['email' => 'user@test.com'],
+                ['name' => 'User', 'password' => $testPassword, 'is_admin' => true],
+            );
         }
 
         foreach (['Human Resources', 'Finance', 'Engineering', 'Operations'] as $name) {
