@@ -13,14 +13,23 @@ A lightweight Laravel 11 app for managing an employee directory and the departme
 Run these commands from the project directory:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 composer install
 php artisan key:generate
 ```
 
 Create a MySQL database named `alisonsems` and set `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env` to match your local MySQL setup.
 
-Open `.env` and set `ADMIN_EMAIL` and a long, unique `ADMIN_PASSWORD`. The seeder uses these values to create the administrator account. Then finish setup:
+### Administrator sign-in
+
+For a fresh database, configure at least one administrator in `.env` before seeding. You can configure both locally.
+
+- **Local test administrator** — With `APP_ENV=local`, set `TEST_ADMIN_PASSWORD` to a unique password. Sign in with **`user@test.com`** and the password used when the account was created. You can leave `ADMIN_PASSWORD` blank for this setup.
+- **Primary administrator** — Set `ADMIN_EMAIL` and a long, unique `ADMIN_PASSWORD`. Each seed run with a nonempty `ADMIN_PASSWORD` sets the primary account’s password to that value.
+
+If the database is already migrated, run `php artisan db:seed` to add the local test administrator. Rerunning the seeder leaves an existing test account’s password unchanged.
+
+For a fresh installation, finish setup with the following commands.
 
 ```powershell
 php artisan migrate --seed
