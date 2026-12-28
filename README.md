@@ -1,0 +1,57 @@
+# Fieldnotes — Employee Management
+
+A lightweight Laravel 11 app for managing an employee directory and the departments employees belong to. It includes a custom responsive admin interface and is intended for use by authenticated administrators only.
+
+## Requirements
+
+- PHP 8.2+
+- Composer
+- PHP PDO SQLite extension (for the default database setup)
+
+## Get started (PowerShell)
+
+Run these commands from the project directory:
+
+```powershell
+Copy-Item .env.example .env
+composer install
+php artisan key:generate
+New-Item -ItemType File -Path database\database.sqlite -Force
+```
+
+Open `.env` and set `ADMIN_EMAIL` and a long, unique `ADMIN_PASSWORD`. The seeder uses these values to create the administrator account. Then finish setup:
+
+```powershell
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+Visit the local URL printed by `php artisan serve` and sign in with the administrator credentials from `.env`. The seeder also creates starter departments. There is no public registration page.
+
+> Keep `.env` private and do not use the example credentials in a deployed environment. Configure production-appropriate database, debug, and filesystem settings before deployment.
+
+## What’s included
+
+- Administrator sign-in and sign-out, with employee and department pages protected by authentication and an administrator check.
+- Employee create, detail, edit, and delete screens.
+- Employee name, email, phone, birth date, gender, address, department, and optional profile photo.
+- Department management and a database-backed department selector on employee forms.
+- Employee listing with search by name, phone, email, or department, plus pagination.
+- Employee age derived from date of birth and the related department name shown in the directory.
+- Validation for employee/department input and image uploads. A department cannot be deleted while employees are assigned to it.
+- Responsive handcrafted dashboard with a sidebar, styled tables, forms, and profile pages.
+
+## Profile photos
+
+Photos are saved to Laravel’s `public` filesystem disk under `storage/app/public/employee-photos`. Run `php artisan storage:link` to expose them through `public/storage`. Accepted formats are JPEG, PNG, and WebP, up to 2 MB.
+
+## Useful commands
+
+```powershell
+php artisan migrate --seed
+php artisan serve
+composer test
+```
+
+`composer test` runs the Laravel test suite.
