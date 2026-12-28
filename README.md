@@ -6,7 +6,7 @@ A lightweight Laravel 11 app for managing an employee directory and the departme
 
 - PHP 8.2+
 - Composer
-- PHP PDO SQLite extension (for the default database setup)
+- MySQL and the PHP PDO MySQL extension
 
 ## Get started (PowerShell)
 
@@ -16,8 +16,9 @@ Run these commands from the project directory:
 Copy-Item .env.example .env
 composer install
 php artisan key:generate
-New-Item -ItemType File -Path database\database.sqlite -Force
 ```
+
+Create a MySQL database named `alisonsems` and set `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env` to match your local MySQL setup.
 
 Open `.env` and set `ADMIN_EMAIL` and a long, unique `ADMIN_PASSWORD`. The seeder uses these values to create the administrator account. Then finish setup:
 
